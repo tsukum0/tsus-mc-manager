@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "min_app_version": "1.0.0",
+  "id": "meu-modpack",
+  "name": "Meu Modpack de Exemplo",
+  "version": "1.0.0",
+  "description": "Um modpack de exemplo com Fabric para Minecraft 1.21.1, focado em performance e qualidade de vida.",
+  "authors": ["seu-usuario", "colaborador"],
+  "minecraft": "1.21.1",
+  "loader": { "type": "fabric", "version": "0.16.9" },
+  "memory_mb": 6144,
+  "files": [
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "project": "P7dR8mSH",
+      "version": "0.115.0+1.21.1",
+      "title": "Fabric API"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "project": "AANobbMI",
+      "version": "mc1.21.1-0.6.13",
+      "title": "Sodium"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "project": "gvQqBUqZ",
+      "version": "mc1.21.1-0.14.3",
+      "title": "Lithium"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "project": "YL57xq9U",
+      "version": "1.8.5+mc1.21.1",
+      "title": "Iris Shaders"
+    },
+    {
+      "kind": "mod",
+      "source": "url",
+      "title": "Meu Mod Customizado",
+      "url": "https://github.com/meu-usuario/meu-mod/releases/download/v1.0.0/meu-mod-1.0.0.jar",
+      "file_name": "meu-mod-1.0.0.jar",
+      "size": 45678,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "kind": "resourcepack",
+      "source": "modrinth",
+      "project": "ID_DO_PROJETO_RP",
+      "version": "ID_DA_VERSAO_RP",
+      "title": "Pacote de Recursos Exemplo"
+    },
+    {
+      "kind": "shaderpack",
+      "source": "modrinth",
+      "project": "ID_DO_PROJETO_SHADER",
+      "version": "ID_DA_VERSAO_SHADER",
+      "title": "Complementary Reimagined"
+    }
+  ],
+  "overrides": {
+    "url": "https://github.com/meu-usuario/meu-modpack-config/releases/download/v1.0.0/overrides.zip",
+    "sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "size": 123456
+  }
+}
