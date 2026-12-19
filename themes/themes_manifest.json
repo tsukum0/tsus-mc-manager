@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "themes": [
+    {
+      "id": "slate",
+      "name": "Slate",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "The original look: slate and teal.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#3A4A53",
+        "#5C6B73",
+        "#C8D5D9",
+        "#F1F5F6"
+      ],
+      "size": 1777,
+      "sha256": "3a2f8f9f1c29f875ab7c84c939be6696ca2ed546799363511e64c19d288e7d24"
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Deep blue for late sessions.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#2F365E",
+        "#52597D",
+        "#C0C8E1",
+        "#EFF1F8"
+      ],
+      "size": 1777,
+      "sha256": "cd21c98750eef02c9f6697ada1e3ec152e11bbba824225975ff7f9c7de915f44"
+    },
+    {
+      "id": "forest",
+      "name": "Forest",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Calm greens, like a taiga biome.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#345948",
+        "#567969",
+        "#C4DDD0",
+        "#F0F7F3"
+      ],
+      "size": 1777,
+      "sha256": "a1be26579475e1a0211384d5f9a35cf8d9c47930e2ba91c74708c462fc76484c"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Warm browns and a glow of orange.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#5C4231",
+        "#7B6454",
+        "#DFCCC2",
+        "#F8F2EF"
+      ],
+      "size": 1776,
+      "sha256": "67563aff278c3ff28926a142ba27917f146fc31931ade15fa9b7cee9dcf0e5f3"
+    },
+    {
+      "id": "rose",
+      "name": "Rose",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Soft plum and rose.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#583542",
+        "#785764",
+        "#DCC5CF",
+        "#F7F0F3"
+      ],
+      "size": 1760,
+      "sha256": "c06927813e709b94b51f27ab9f4501812dacd809b1abcf005bb6b56becd13788"
+    },
+    {
+      "id": "daylight",
+      "name": "Daylight",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "light",
+      "description": "Light and clean, for bright rooms.",
+      "authors": [
+        "tsukum0"
+      ],
+      "bundled": true,
+      "preview": [
+        "#EDF2F4",
+        "#FFFFFF",
+        "#1F6A86",
+        "#1B262C"
+      ],
+      "size": 1784,
+      "sha256": "36339b10c487d48bcdf4984886ff7916777aa7885c20f957acb1f8fe90d4a5ff"
+    },
+    {
+      "id": "all-black",
+      "name": "All Black",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Preto absoluto, texto branco e botão principal branco com texto preto.",
+      "authors": [
+        "your-github-name"
+      ],
+      "preview": [
+        "#FF000000",
+        "#FF1A1A1A",
+        "#FFFFFFFF",
+        "#FFFFFFFF"
+      ],
+      "size": 1980,
+      "sha256": "bbea3437ded46c362bf4275aed5d177c5228ff1198aaeb7ab213ce9ee4abb6b5"
+    },
+    {
+      "id": "amoled",
+      "name": "AMOLED",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Near-black backgrounds for OLED screens.",
+      "authors": [
+        "tsukum0"
+      ],
+      "preview": [
+        "#070707",
+        "#222425",
+        "#CED2D3",
+        "#F3F4F4"
+      ],
+      "size": 1785,
+      "sha256": "26727204bf7add5bce0bc5911415f7babadba91070a3c5436731baaff1f36234"
+    },
+    {
+      "id": "ocean",
+      "name": "Ocean",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "dark",
+      "description": "Saturated teal and sea blue.",
+      "authors": [
+        "tsukum0"
+      ],
+      "preview": [
+        "#265C67",
+        "#4A7B85",
+        "#BAE2E7",
+        "#EDF9FA"
+      ],
+      "size": 1771,
+      "sha256": "e041665f9a715530a5c0490f21b0ad5cd3fff115ba79e6d118669ab96cabee9c"
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "version": "1.0.0",
+      "min_app_version": "1.0.0",
+      "base": "light",
+      "description": "Warm paper tones.",
+      "authors": [
+        "tsukum0"
+      ],
+      "preview": [
+        "#F7F2EA",
+        "#FFFFFF",
+        "#A56200",
+        "#342813"
+      ],
+      "size": 1759,
+      "sha256": "ab714d796d38a81b16624c11e8c76d8daca221ef69fa6ffe8f1cd4bfd7e4d352"
+    }
+  ]
+}
