@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "all-black",
+  "name": "All Black",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "base": "dark",
+  "description": "Preto absoluto, texto branco e botão principal branco com texto preto.",
+  "authors": ["your-github-name"],
+  "colors": {
+    "window.start": "#FF000000",
+    "window.mid": "#FF000000",
+    "window.end": "#FF000000",
+    "window.border": "#FF2A2A2A",
+
+    "stage.center": "#14FFFFFF",
+    "stage.edge": "#00FFFFFF",
+    "floor.center": "#33000000",
+    "floor.edge": "#00000000",
+
+    "rail": "#FF000000",
+    "rail.cell": "#FF000000",
+    "rail.border": "#26FFFFFF",
+
+    "panel.start": "#FF000000",
+    "panel.end": "#FF000000",
+    "panel.tile": "#FF0A0A0A",
+
+    "surface": "#FF1A1A1A",
+    "surface.border": "#26FFFFFF",
+
+    "card": "#14FFFFFF",
+    "card.border": "#1FFFFFFF",
+
+    "pill": "#1AFFFFFF",
+
+    "primary.fill": "#FFFFFFFF",
+    "primary.text": "#FF000000",
+
+    "badge": "#26FFFFFF",
+    "tooltip": "#26FFFFFF",
+
+    "input": "#14FFFFFF",
+    "input.border": "#33FFFFFF",
+
+    "hover": "#1FFFFFFF",
+    "primary.hover": "#1F000000",
+    "press": "#33FFFFFF",
+
+    "danger.hover": "#FF5A1A1A",
+    "focus": "#FFFFFFFF",
+    "selected": "#26FFFFFF",
+
+    "text": "#FFFFFFFF",
+    "text.secondary": "#FFCCCCCC",
+    "text.tertiary": "#FF8C8C8C",
+
+    "text.on-panel": "#FFFFFFFF",
+    "text.on-panel-muted": "#FFB3B3B3",
+
+    "divider": "#1FFFFFFF",
+
+    "accent": "#FFFFFFFF",
+
+    "success": "#FF3DDC84",
+    "warning": "#FFFFC107",
+    "danger": "#FFFF5252",
+    "info": "#FF40C4FF",
+
+    "drawer": "#0DFFFFFF",
+    "drawer.border": "#FF2A2A2A",
+
+    "toast": "#1AFFFFFF",
+    "toast.border": "#33FFFFFF",
+
+    "track": "#1AFFFFFF",
+    "thumb": "#4DFFFFFF",
+    "thumb.hover": "#66FFFFFF",
+    "thumb.press": "#80FFFFFF",
+
+    "hero.top": "#FFFFFFFF",
+    "hero.left": "#FFE0E0E0",
+    "hero.right": "#FFB0B0B0"
+  }
+}
