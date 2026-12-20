@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "min_app_version": "1.0.0",
+  "id": "tsu-demo",
+  "name": "Tsu Demo",
+  "version": "1.0.0",
+  "description": "A small test modpack for Tsu's Mc Manager: Fabric on Minecraft 1.21.1 with Fabric API and Sodium.",
+  "authors": ["tsukum0"],
+  "minecraft": "1.21.1",
+  "loader": { "type": "fabric", "version": "0.20.1" },
+  "memory_mb": 4096,
+  "files": [
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fabric API",
+      "project": "P7dR8mSH",
+      "version": "xAFIszFy"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sodium",
+      "project": "AANobbMI",
+      "version": "P6SEPTir"
+    }
+  ]
+}
