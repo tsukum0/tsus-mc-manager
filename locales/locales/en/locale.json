@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "code": "en",
+  "name": "English",
+  "native_name": "English",
+  "culture": "en-US",
+  "rtl": false,
+  "plural_rule": "one_other",
+  "version": "1.0.0",
+  "min_app_version": "1.0.0",
+  "authors": ["tsukum0"]
+}
