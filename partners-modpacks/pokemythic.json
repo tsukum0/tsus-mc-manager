@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "min_app_version": "1.0.0",
+  "id": "pokemythic",
+  "name": "Poké Mythic",
+  "version": "1.0.0",
+  "description": "Server do leo",
+  "authors": [
+    "Nardozk"
+  ],
+  "minecraft": "1.21.1",
+  "loader": {
+    "type": "fabric",
+    "version": "0.20.1"
+  },
+  "memory_mb": 4096,
+  "files": [
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "[EMF] Entity Model Features",
+      "project": "4I1XuqiY",
+      "version": "NLDNY8vg"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "[ETF] Entity Texture Features",
+      "project": "BVzZfTc1",
+      "version": "udcdeUXw"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Accessories",
+      "project": "jtmvUHXj",
+      "version": "Xlt4eWBe"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Accessories Compatibility Layer",
+      "project": "ySnjMzLg",
+      "version": "pWxabbaf"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Advancement Disable",
+      "project": "XIsVTmcm",
+      "version": "Txi9EkP3"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Advancement Plaques",
+      "project": "9NM0dXub",
+      "version": "g0SNjiMq"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Architectury API",
+      "project": "lhGA9TYQ",
+      "version": "Wto0RchG"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Athena",
+      "project": "b1ZV3DIJ",
+      "version": "JfyYsWKP"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "BadOptimizations",
+      "project": "g96Z4WVZ",
+      "version": "S2qthD5S"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Balm",
+      "project": "MBAkmtvl",
+      "version": "R6U3hZRZ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Beautify: Refabricated",
+      "project": "DhSSvaxs",
+      "version": "ZyaUkJxq"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Better F1 Reborn",
+      "project": "2JIeCmxb",
+      "version": "S81P3LsG"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Better Nether Map",
+      "project": "fdtm99de",
+      "version": "BEfm3cNd"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Better Recipe Book",
+      "project": "vWIaVOTE",
+      "version": "rj0f0Vtq"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "BetterF3",
+      "project": "8shC1gFX",
+      "version": "phATjGhF"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Biome Replacer",
+      "project": "DAXbR0Wj",
+      "version": "IeQCQzcl"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cardinal Components API",
+      "project": "K01OU20C",
+      "version": "nLsCe2VD"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Carry On",
+      "project": "joEfVgkn",
+      "version": "iDV62vEU"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Carved Wood",
+      "project": "WuwijfrW",
+      "version": "h1wI9HyK"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Catch Indicator [Cobblemon Addon]",
+      "project": "tpTcu2PM",
+      "version": "PMZ87iqE"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Chipped",
+      "project": "BAscRYKm",
+      "version": "6h2mVZcb"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cloth Config API",
+      "project": "9s6osm5g",
+      "version": "HpMb5wGb"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "CobbleCuisine",
+      "project": "dlx62Wp3",
+      "version": "KQwSroDP"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "CobbleDollars [Cobblemon Addon]",
+      "project": "s7N7AsqL",
+      "version": "cqsHXSXe"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "CobbleFurnies",
+      "project": "AXY1OO9m",
+      "version": "54k31lEX"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon",
+      "project": "MdwFAVRL",
+      "version": "kF7CvxTo"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon additions",
+      "project": "W2pr9jyL",
+      "version": "degN5DK4"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Battle Extras",
+      "project": "2iY8VFqL",
+      "version": "Sf5W9mRS"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Better Pokedex Scanner",
+      "project": "lESGhLxI",
+      "version": "fvFI487Y"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Capture XP",
+      "project": "LBl4Qguc",
+      "version": "hjQp9Aq3"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Catch Rate Display",
+      "project": "vADO40xp",
+      "version": "4MuGKLQg"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Fight or Flight Reborn",
+      "project": "cTdIg5HZ",
+      "version": "aLKGVSng"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Pasture Loot",
+      "project": "XP2jcAo0",
+      "version": "MYJtblOM"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon PokeNav",
+      "project": "bI8Nt3uA",
+      "version": "cGFERrtC"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Raid Dens",
+      "project": "GebWh45l",
+      "version": "Lecb595b"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Size Variations",
+      "project": "bMdS1gMo",
+      "version": "cJf7Izms"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Spawn Alerts",
+      "project": "pb6jwG0t",
+      "version": "NiZhIsOt"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon Tim Core",
+      "project": "lVP9aUaY",
+      "version": "g5MKQfLZ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon: Legendary Monuments (CB 1.8 Version Out)",
+      "project": "m6RyHSbV",
+      "version": "kSVEEVIv"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon: Mega Showdown",
+      "project": "SszvX85I",
+      "version": "Y6di9Ram"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon: Mega Showdown",
+      "project": "SszvX85I",
+      "version": "ZyP6pGGc"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon: PlayerXP",
+      "project": "zlrbPCvu",
+      "version": "f6114Tas"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobblemon: SafePastures",
+      "project": "qpe01spE",
+      "version": "ahfbSTCi"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "COBBLEVERSE: Badges & Trophies",
+      "project": "PHT3Zj0r",
+      "version": "3aQ0cMqp"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobbleworkers",
+      "project": "i3XVG2gn",
+      "version": "BcVKyzkk"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Cobbreeding",
+      "project": "ItmVb4zY",
+      "version": "RNbPHodv"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Comforts",
+      "project": "SaCpeal4",
+      "version": "LUPOTXbk"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Concurrent Chunk Management Engine (Fabric)",
+      "project": "VSNURh3q",
+      "version": "h8ey5B7D"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Configurable",
+      "project": "lGffrQ3O",
+      "version": "4IO3KqeL"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Controlling",
+      "project": "xv94TkTM",
+      "version": "hGJDoW2W"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Custom Splash Screen",
+      "project": "BwFQLeCh",
+      "version": "OIFSv9om"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Debugify",
+      "project": "QwxR6Gcd",
+      "version": "dO7QNiof"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Default Options",
+      "project": "WEg59z5b",
+      "version": "xaqHFEAN"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Dis-Enchanting Table",
+      "project": "9BgYgXE4",
+      "version": "UzZnJKSR"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Dynamic Lights",
+      "project": "7YjclEGc",
+      "version": "XAsq3xsq"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Effortless Building",
+      "project": "DYtfQEYj",
+      "version": "YxnBXtLv"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Embers Text API",
+      "project": "OVSg4uGN",
+      "version": "VeQrqSh7"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Entity Culling",
+      "project": "NNAgCjsB",
+      "version": "hsWvcyFJ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fabric API",
+      "project": "P7dR8mSH",
+      "version": "aUrTRV7H"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fabric Language Kotlin",
+      "project": "Ha28R6CL",
+      "version": "bdhiINYC"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "FancyMenu",
+      "project": "Wq5SjeWM",
+      "version": "d8MLo3sY"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fast Noise",
+      "project": "OnlVIpq5",
+      "version": "tss0FueO"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "FerriteCore",
+      "project": "uXXizFIs",
+      "version": "sOzRw3CG"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Forge Config API Port",
+      "project": "ohNO6lps",
+      "version": "NqVx7ywO"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fusion (Connected Textures)",
+      "project": "p19vrgc2",
+      "version": "6fQXv7Yl"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Fzzy Config",
+      "project": "hYykXjDp",
+      "version": "kOmySYD4"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Geckolib",
+      "project": "8BmcQJ2H",
+      "version": "dnJdtm0u"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Global Packs",
+      "project": "NRLPy2mk",
+      "version": "ErTctr3A"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Handcrafted",
+      "project": "pJmCFF0p",
+      "version": "f0pKpUWd"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Highlight",
+      "project": "Vz96hXMh",
+      "version": "O0nda3pt"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Huge Structure Blocks",
+      "project": "AMLtKGdJ",
+      "version": "jZrAT0D5"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Iceberg",
+      "project": "5faXoLqX",
+      "version": "7ITFAyW8"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "ImmediatelyFast",
+      "project": "5ZwdcRci",
+      "version": "ATB4eNEP"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Konkrete",
+      "project": "J81TRJWm",
+      "version": "Qvrc7DuG"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Krypton",
+      "project": "fQEb0iXm",
+      "version": "Acz3ttTp"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Lenient Death",
+      "project": "Bfi1KBJV",
+      "version": "FUbtsgt9"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "LibJF",
+      "project": "WKwQAwke",
+      "version": "FOFo5tY4"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Lithium",
+      "project": "gvQqBUqZ",
+      "version": "N08Z8wog"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Lootr",
+      "project": "EltpO5cN",
+      "version": "nar56EsW"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Lootrmon: Lootr & Cobblemon Gilded Chest Compatibility",
+      "project": "ywwXJDli",
+      "version": "nquNxBhW"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Lucky's Cozy Home: Refurnished",
+      "project": "TNcLBDkY",
+      "version": "jJUWZCaQ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "LumyMon",
+      "project": "QAX8WiBc",
+      "version": "SSS3twZY"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "LumyREI",
+      "project": "FVADf9wU",
+      "version": "PnYguaC2"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Melody",
+      "project": "CVT4pFB2",
+      "version": "OqxSeb4n"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "MidnightLib",
+      "project": "codAaoxh",
+      "version": "vqqujBpd"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Moar Concrete",
+      "project": "lXDzrLAm",
+      "version": "hG50ZysI"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "MobsBeGone",
+      "project": "hXvXSxxg",
+      "version": "B5tawRRL"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Mod Menu",
+      "project": "mOgUt4GM",
+      "version": "v6Xx3fbU"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "ModernFix",
+      "project": "nmDcB62a",
+      "version": "NnNX8LBn"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "MonoLib",
+      "project": "9leXt4A5",
+      "version": "NnoCFK33"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "More Culling",
+      "project": "51shyZVL",
+      "version": "LekDmqLf"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "MoreCobblemonTweaks",
+      "project": "5KWlJ2HC",
+      "version": "1KKV0SvS"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Mouse Tweaks",
+      "project": "aC3cM3Vq",
+      "version": "ylmBQ38A"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Music Delay Remover (Infinite Music)",
+      "project": "OJLdOa8k",
+      "version": "cIfcDLaq"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Music Notification",
+      "project": "A4YQgwzz",
+      "version": "IgzyHmxS"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Navas ZA Megas",
+      "project": "2V1Y86sc",
+      "version": "x5u68zHH"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Neruina - Ticking Entity Fixer",
+      "project": "1s5x833P",
+      "version": "S3RKG9zF"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "NetherPortalFix",
+      "project": "nPZr02ET",
+      "version": "9KrnphgC"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "No Chat Restrictions",
+      "project": "z440MEwJ",
+      "version": "2fnDwqeV"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Not Enough Crashes",
+      "project": "yM94ont6",
+      "version": "gR0LY1dB"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Only Bottle Caps",
+      "project": "tDRRddpZ",
+      "version": "9QilYtN2"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "oωo (owo-lib)",
+      "project": "ccKDOlHs",
+      "version": "JB1fLQnc"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Packet Fixer",
+      "project": "c7m1mi73",
+      "version": "2C41Q8WX"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Paginated Advancements & Custom Frames",
+      "project": "pJogNFap",
+      "version": "fQnpir9a"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Particle Core",
+      "project": "RSeLon5O",
+      "version": "mau4pnKr"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Ping Wheel",
+      "project": "QQXAdCzh",
+      "version": "S05ir9dj"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Platform",
+      "project": "i6fiqm5y",
+      "version": "BbIdNbF1"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Pokeblocks",
+      "project": "hnOfcjSq",
+      "version": "AMYJbQsk"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Radical Cobblemon Trainers",
+      "project": "lRwTUnD7",
+      "version": "gQx1F1dx"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Radical Cobblemon Trainers API",
+      "project": "CBfM2yw7",
+      "version": "9OZx0coL"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Rechiseled",
+      "project": "B0g2vT6l",
+      "version": "Whwd5n82"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Reese's Sodium Options",
+      "project": "Bh37bMuy",
+      "version": "jDOK2MQs"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Repurposed Structures - Fabric",
+      "project": "muf0XoRe",
+      "version": "4uDzF4B9"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Resource Pack Overrides",
+      "project": "YsFycamt",
+      "version": "MIxxajqC"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Resourceful Lib",
+      "project": "G1hIVOrD",
+      "version": "Hf91FuVF"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Respackopts",
+      "project": "TiF5QWZY",
+      "version": "8zp8yqFl"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Roughly Enough Items (REI)",
+      "project": "nfn13YXA",
+      "version": "aWzTESNC"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "ScalableLux",
+      "project": "Ps1zyz6x",
+      "version": "Yx1tgJMI"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Searchables",
+      "project": "fuuu3xnx",
+      "version": "tRdr8Bg3"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sodium",
+      "project": "AANobbMI",
+      "version": "KIRFiWG4"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sophisticated Backpacks (Unoffical Fabric port)",
+      "project": "ouNrBQtq",
+      "version": "nHhuPdda"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sophisticated Core (Unofficial Fabric port)",
+      "project": "9jxwkYQL",
+      "version": "ZLVrtF0Q"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sophisticated Storage (Unofficial Fabric port)",
+      "project": "iHtpVwJL",
+      "version": "kjNlOByJ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Sound Physics Remastered",
+      "project": "qyVF9oeo",
+      "version": "tVu2EZ4u"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "StackDeobfuscator",
+      "project": "NusMqsjF",
+      "version": "pyiVLk9R"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "SuperMartijn642's Config Lib",
+      "project": "LN9BxssP",
+      "version": "euSlaAtA"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "SuperMartijn642's Core Lib",
+      "project": "rOUBggPv",
+      "version": "blDCgrqh"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "TerraBlender",
+      "project": "kkmrDlKT",
+      "version": "XNtIBXyQ"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "TMCraft",
+      "project": "HU6mkUZs",
+      "version": "RYBI5bnM"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Tom's Simple Storage Mod",
+      "project": "XZNI4Cpy",
+      "version": "GwLz79tK"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "ToolTipFix",
+      "project": "2RKFTmiB",
+      "version": "B2L4LeMV"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Trinkets",
+      "project": "5aaWibi9",
+      "version": "JagCscwi"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "VillagerConfig",
+      "project": "OClpEDe3",
+      "version": "sb4XIWwK"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Waystones",
+      "project": "LOpKHB2A",
+      "version": "Ub2AL65v"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Xaero's Minimap",
+      "project": "1bokaNcj",
+      "version": "Tx54V6kI"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Xaero's World Map",
+      "project": "NcUtCpym",
+      "version": "L2nO7ZYD"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "YetAnotherConfigLib (YACL)",
+      "project": "1eAoo2KR",
+      "version": "o3cDn8Vp"
+    },
+    {
+      "kind": "mod",
+      "source": "modrinth",
+      "title": "Zoomify (Zoom)",
+      "project": "w7ThoJFB",
+      "version": "6jrMC48Z"
+    }
+  ]
+}
