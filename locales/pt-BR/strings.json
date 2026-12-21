@@ -350,5 +350,22 @@
   "error.profile.notFound": "Esse perfil não existe mais.",
   "error.profile.invalidData": "Os dados do perfil não são válidos.",
   "error.profile.io": "O perfil não pôde ser lido ou gravado. Verifique se a pasta não é somente leitura.",
-  "error.unknown": "Algo deu errado. Os detalhes foram salvos no log."
+  "error.unknown": "Algo deu errado. Os detalhes foram salvos no log.",
+  "nav.news": "Novidades",
+  "settings.sound.title": "Feedback sonoro",
+  "settings.sound.description": "Sons suaves para botões, abas, interruptores e mensagens. Vem desligado.",
+  "news.title": "Novidades",
+  "news.refresh": "Procurar novidades",
+  "news.loading": "Procurando novidades…",
+  "news.empty": "Nenhuma novidade por enquanto.",
+  "news.offline": "Não foi possível acessar o GitHub, e ainda não há novidades salvas neste computador.",
+  "news.stale": "Não foi possível procurar novos avisos. Mostrando os últimos salvos neste computador.",
+  "news.new": "Novo",
+  "news.openLink": "Saiba mais",
+  "news.kind.news": "Novidade",
+  "news.kind.update": "Atualização",
+  "news.kind.event": "Evento",
+  "news.kind.notice": "Aviso",
+  "news.bell.unread.one": "Novidades ({0} nova)",
+  "news.bell.unread.other": "Novidades ({0} novas)"
 }
