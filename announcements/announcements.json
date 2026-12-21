@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "announcements": [
+    {
+      "id": "sound-and-motion",
+      "kind": "update",
+      "date": "2026-12-20",
+      "title": "Sound feedback and smoother tabs",
+      "body": "Settings > General now has a Sound feedback switch: soft sounds for buttons, tabs, switches and messages. It is off by default.\nChanging tabs now slides and fades instead of cutting. If you prefer less movement, use Settings > General > Animations.",
+      "translations": {
+        "pt-BR": {
+          "title": "Feedback sonoro e abas mais suaves",
+          "body": "Em Configurações > Geral há um novo interruptor de Feedback sonoro: sons suaves para botões, abas, interruptores e mensagens. Ele vem desligado.\nA troca de abas agora desliza e esmaece em vez de cortar. Se preferir menos movimento, use Configurações > Geral > Animações."
+        }
+      }
+    },
+    {
+      "id": "welcome",
+      "kind": "news",
+      "date": "2026-12-19",
+      "title": "Welcome to the News panel",
+      "body": "Announcements and update notes from the Tsu's Mc Manager repository show up here. The app works the same without them, and the last ones it received stay available offline.",
+      "link": {
+        "label": "Open the repository",
+        "url": "https://github.com/tsukum0/tsus-mc-manager"
+      },
+      "translations": {
+        "pt-BR": {
+          "title": "Boas-vindas ao painel de novidades",
+          "body": "Os avisos e notas de atualização do repositório do Tsu's Mc Manager aparecem aqui. O app funciona igual sem eles, e os últimos recebidos continuam disponíveis offline.",
+          "link_label": "Abrir o repositório"
+        }
+      }
+    }
+  ]
+}
