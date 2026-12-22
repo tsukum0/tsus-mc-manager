@@ -460,8 +460,32 @@
             cursor: pointer;
         }
 
+        /* hero preview has no card background, overlay, or spotlight */
+        .hero-preview-frame {
+            background: transparent;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        .hero-preview-frame::before {
+            display: none;
+        }
+
+        .hero-preview-frame:hover,
+        .hero-preview-frame:focus-visible {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .hero-preview-frame img {
+            background: transparent;
+        }
+
+        .hero-preview-frame .img-overlay {
+            display: none;
+        }
+
         /* spotlight follows the cursor via --mx/--my set in JS */
-        .hero-preview-frame::before,
         .launcher-card::before {
             content: "";
             position: absolute;
@@ -474,7 +498,6 @@
             z-index: 3;
         }
 
-        .hero-preview-frame img,
         .launcher-img-wrap img {
             width: 100%;
             height: 100%;
@@ -489,6 +512,15 @@
         }
 
         .hero-preview-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            transform: translate3d(0, 0, 0) scale(1);
+            transition:
+                transform 1s var(--ease-out),
+                filter 0.65s ease;
+            will-change: transform;
             aspect-ratio: 16 / 10;
         }
 
@@ -527,10 +559,6 @@
                 rotateY(-11deg)
                 rotateZ(-0.8deg)
                 scale(1.015);
-            background: var(--surface-2);
-            box-shadow:
-                -24px 36px 76px -18px rgba(0, 0, 0, 0.94),
-                0 0 58px -10px rgba(143, 212, 246, 0.36);
         }
 
         .launcher-card:hover,
@@ -547,8 +575,6 @@
                 0 0 52px -10px rgba(143, 212, 246, 0.34);
         }
 
-        .hero-preview-frame:hover::before,
-        .hero-preview-frame:focus-visible::before,
         .launcher-card:hover::before,
         .launcher-card:focus-visible::before {
             opacity: 1;
@@ -562,15 +588,11 @@
             filter: brightness(1.06) contrast(1.04) saturate(1.04);
         }
 
-        .hero-preview-frame:hover .img-overlay,
-        .hero-preview-frame:focus-visible .img-overlay,
         .launcher-card:hover .img-overlay,
         .launcher-card:focus-visible .img-overlay {
             opacity: 1;
         }
 
-        .hero-preview-frame:hover .img-overlay-label,
-        .hero-preview-frame:focus-visible .img-overlay-label,
         .launcher-card:hover .img-overlay-label,
         .launcher-card:focus-visible .img-overlay-label {
             transform: translateY(0);
@@ -949,10 +971,7 @@
                 <img
                     src="images/hero-preview.png"
                     alt="Tsu's Mc Manager desktop preview"
-                    onerror="this.onerror=null;this.src='https://placehold.co/960x600/141417/ffffff?text=Launcher+Preview';">
-                <div class="img-overlay">
-                    <span class="img-overlay-label">Icon</span>
-                </div>
+                    onerror="this.onerror=null;this.src='https://placehold.co/960x600/transparent/ffffff?text=Launcher+Preview';">
             </div>
         </div>
     </section>
