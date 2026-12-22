@@ -10,7 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 
     <style>
-        /* Hello from the Tsu! */
         :root {
             --bg-solid: #0A0A0B;
             --page-bg-image: none;
@@ -461,32 +460,8 @@
             cursor: pointer;
         }
 
-        /* hero preview has no card background, overlay, or spotlight */
-        .hero-preview-frame {
-            background: transparent;
-            box-shadow: none;
-            border-radius: 0;
-        }
-
-        .hero-preview-frame::before {
-            display: none;
-        }
-
-        .hero-preview-frame:hover,
-        .hero-preview-frame:focus-visible {
-            background: transparent;
-            box-shadow: none;
-        }
-
-        .hero-preview-frame img {
-            background: transparent;
-        }
-
-        .hero-preview-frame .img-overlay {
-            display: none;
-        }
-
         /* spotlight follows the cursor via --mx/--my set in JS */
+        .hero-preview-frame::before,
         .launcher-card::before {
             content: "";
             position: absolute;
@@ -499,6 +474,7 @@
             z-index: 3;
         }
 
+        .hero-preview-frame img,
         .launcher-img-wrap img {
             width: 100%;
             height: 100%;
@@ -513,15 +489,6 @@
         }
 
         .hero-preview-frame img {
-            width: 100%;
-            height: auto;
-            display: block;
-            object-fit: contain;
-            transform: translate3d(0, 0, 0) scale(1);
-            transition:
-                transform 1s var(--ease-out),
-                filter 0.65s ease;
-            will-change: transform;
             aspect-ratio: 16 / 10;
         }
 
@@ -560,6 +527,10 @@
                 rotateY(-11deg)
                 rotateZ(-0.8deg)
                 scale(1.015);
+            background: var(--surface-2);
+            box-shadow:
+                -24px 36px 76px -18px rgba(0, 0, 0, 0.94),
+                0 0 58px -10px rgba(143, 212, 246, 0.36);
         }
 
         .launcher-card:hover,
@@ -576,6 +547,8 @@
                 0 0 52px -10px rgba(143, 212, 246, 0.34);
         }
 
+        .hero-preview-frame:hover::before,
+        .hero-preview-frame:focus-visible::before,
         .launcher-card:hover::before,
         .launcher-card:focus-visible::before {
             opacity: 1;
@@ -589,11 +562,15 @@
             filter: brightness(1.06) contrast(1.04) saturate(1.04);
         }
 
+        .hero-preview-frame:hover .img-overlay,
+        .hero-preview-frame:focus-visible .img-overlay,
         .launcher-card:hover .img-overlay,
         .launcher-card:focus-visible .img-overlay {
             opacity: 1;
         }
 
+        .hero-preview-frame:hover .img-overlay-label,
+        .hero-preview-frame:focus-visible .img-overlay-label,
         .launcher-card:hover .img-overlay-label,
         .launcher-card:focus-visible .img-overlay-label {
             transform: translateY(0);
@@ -932,7 +909,7 @@
             <a href="https://github.com/tsukum0/tsus-mc-manager/releases" target="_blank" rel="noopener">Releases</a>
         </nav>
 
-        <a href="https://github.com/tsukum0/tsus-mc-manager/releases" target="_blank" rel="noopener" class="nav-cta">
+        <a href="https://github.com/tsukum0/tsus-mc-manager/releases" target="_blank" rel="noopener" class="nav-cta js-download">
             <span class="btn-label">Download for PC</span>
         </a>
     </header>
@@ -952,7 +929,7 @@
             </div>
 
             <div class="hero-actions">
-                <a href="https://github.com/tsukum0/tsus-mc-manager/releases" target="_blank" rel="noopener" class="btn-download">
+                <a href="https://github.com/tsukum0/tsus-mc-manager/releases" target="_blank" rel="noopener" class="btn-download js-download">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/>
@@ -972,7 +949,10 @@
                 <img
                     src="images/hero-preview.png"
                     alt="Tsu's Mc Manager desktop preview"
-                    onerror="this.onerror=null;this.src='https://placehold.co/960x600/transparent/ffffff?text=Launcher+Preview';">
+                    onerror="this.onerror=null;this.src='https://placehold.co/960x600/141417/ffffff?text=Launcher+Preview';">
+                <div class="img-overlay">
+                    <span class="img-overlay-label">Icon</span>
+                </div>
             </div>
         </div>
     </section>
@@ -1104,6 +1084,45 @@
 
         panel.addEventListener('pointerleave', () => {
             panel.style.transform = '';
+        });
+    });
+
+    // direct download from the latest GitHub release
+    const downloadButtons = document.querySelectorAll('.js-download');
+
+    downloadButtons.forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (btn.dataset.loading === '1') return;
+            btn.dataset.loading = '1';
+
+            const repo = 'tsukum0/tsus-mc-manager';
+            const fallbackUrl = `https://github.com/${repo}/releases/latest`;
+
+            try {
+                const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+                if (!res.ok) {
+                    window.location.href = fallbackUrl;
+                    return;
+                }
+
+                const release = await res.json();
+                const assets = release.assets || [];
+
+                const preferred = assets.find((a) =>
+                    /\.(exe|msi|zip)$/i.test(a.name)
+                );
+
+                if (preferred && preferred.browser_download_url) {
+                    window.location.href = preferred.browser_download_url;
+                } else {
+                    window.location.href = fallbackUrl;
+                }
+            } catch {
+                window.location.href = fallbackUrl;
+            } finally {
+                setTimeout(() => { btn.dataset.loading = '0'; }, 1500);
+            }
         });
     });
 
