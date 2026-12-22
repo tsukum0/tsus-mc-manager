@@ -796,7 +796,7 @@
             z-index: 9999;
             overflow: hidden;
             border-radius: 16px;
-            background: #141417;
+            background: #0A0A0B;
             box-shadow:
                 0 42px 90px -20px rgba(0, 0, 0, 0.95),
                 0 0 70px -12px rgba(143, 212, 246, 0.32);
@@ -810,13 +810,14 @@
             width: 100%;
             height: 100%;
             aspect-ratio: auto;
-            background: #141417;
+            background: #0A0A0B;
         }
 
+        /* full image shown uncropped while zoomed */
         .lightbox-frame img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
 
@@ -1086,7 +1087,7 @@
         });
     });
 
-    // click-to-zoom gallery previews (75% of screen, 0.2s animation)
+    // click-to-zoom gallery previews (full uncropped image, 75% of screen, 0.2s animation)
     const galleryCards = document.querySelectorAll('.launcher-card');
     let activeLightbox = null;
 
@@ -1096,10 +1097,16 @@
         const wrap = card.querySelector('.launcher-img-wrap');
         if (!wrap) return;
 
+        const sourceImg = wrap.querySelector('img');
         const startRect = wrap.getBoundingClientRect();
-        const ratio = startRect.width / startRect.height;
 
-        // target size: 75% of viewport, preserving aspect ratio
+        // use the image's natural aspect ratio so the zoomed view shows the full uncropped image
+        let ratio = startRect.width / startRect.height;
+        if (sourceImg && sourceImg.naturalWidth && sourceImg.naturalHeight) {
+            ratio = sourceImg.naturalWidth / sourceImg.naturalHeight;
+        }
+
+        // target size: fit within 75% of viewport, preserving natural aspect ratio
         const maxW = window.innerWidth * 0.75;
         const maxH = window.innerHeight * 0.75;
         let targetW = maxW;
