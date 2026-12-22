@@ -4,10 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tsu's Mc Manager</title>
+
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.co">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
     <style>
         /* Hello from the Tsu! */
         :root {
@@ -147,6 +150,45 @@
         .brand:hover svg {
             transform: translateY(-3px) rotate(-4deg) scale(1.06);
             filter: brightness(1.2) drop-shadow(0 0 14px rgba(169, 226, 252, 0.65));
+        }
+
+        /* --- letter-sort effect (brand text) --- */
+        .letter-sort {
+            display: grid;
+            grid-auto-flow: row;
+            grid-auto-columns: max-content;
+            justify-content: center;
+            align-items: center;
+            gap: 0.04em;
+            width: max-content;
+            max-width: 100%;
+            margin-inline: auto;
+            overflow: visible;
+        }
+
+        .letter-sort__char {
+            grid-row: 1;
+            display: block;
+            font: inherit;
+            font-weight: inherit;
+            line-height: 1;
+            white-space: pre;
+            user-select: none;
+            transform-origin: center bottom;
+            will-change: transform;
+        }
+
+        /* keep the brand word tight, matching its original letter-spacing */
+        .brand .letter-sort {
+            gap: 0;
+            margin-inline: 0;
+            letter-spacing: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .letter-sort__char {
+                will-change: auto;
+            }
         }
 
         .nav-links {
@@ -921,7 +963,7 @@
                 <path d="M4 8.5L14 14L24 8.5"/>
                 <path d="M14 14V25"/>
             </svg>
-            <span>Tsu's Mc.</span>
+            <span class="letter-sort" data-letter-sort data-word="Tsu's Mc.">Tsu's Mc.</span>
         </a>
 
         <nav class="nav-links">
@@ -1258,6 +1300,239 @@
             }
         });
     });
+</script>
+
+<script>
+    // letter-sort effect for the brand ("Tsu's Mc.")
+    // Starts already sorted → holds 4s → one animated shuffle → sort → hold → …
+    (() => {
+        const WORD = "CREATIVE";
+
+        const CONFIG = {
+            spring: 560,
+            shift: 420,
+            stepDelay: 90,
+            completeDelay: 4000,
+            scrambleDelay: 400,
+            jumpHeight: 38
+        };
+
+        const reducedMotion = matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        document.querySelectorAll("[data-letter-sort]").forEach(root => {
+            const chars = [...(root.dataset.word || root.textContent || WORD)];
+
+            const letters = chars.map((char, index) => ({
+                id: index,
+                char,
+                target: index
+            }));
+
+            const nodes = new Map();
+            let order = [];
+
+            root.replaceChildren();
+
+            root.style.gridTemplateColumns =
+                `repeat(${letters.length}, max-content)`;
+
+            letters.forEach(item => {
+                const node = document.createElement("span");
+                node.className = "letter-sort__char";
+                node.textContent = item.char;
+
+                nodes.set(item.id, node);
+                root.appendChild(node);
+            });
+
+            const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+            function shuffle(items) {
+                const result = [...items];
+
+                for (let i = result.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [result[i], result[j]] = [result[j], result[i]];
+                }
+
+                return result;
+            }
+
+            function scramble() {
+                let result;
+
+                do {
+                    result = shuffle(letters);
+                } while (
+                    result.every((item, index) => item.target === index)
+                );
+
+                return result;
+            }
+
+            function update() {
+                order.forEach((item, index) => {
+                    nodes.get(item.id).style.gridColumn = index + 1;
+                });
+            }
+
+            function positions() {
+                const result = new Map();
+
+                order.forEach(item => {
+                    result.set(
+                        item.id,
+                        nodes.get(item.id).getBoundingClientRect()
+                    );
+                });
+
+                return result;
+            }
+
+            async function animate(previous, selected = null) {
+                void root.offsetWidth;
+
+                const animations = [];
+
+                order.forEach(item => {
+                    const node = nodes.get(item.id);
+                    const old = previous.get(item.id);
+                    const current = node.getBoundingClientRect();
+
+                    const dx = old.left - current.left;
+                    const dy = old.top - current.top;
+
+                    if (Math.abs(dx) < .5 && Math.abs(dy) < .5) return;
+
+                    const isSelected = item.id === selected;
+
+                    const animation = node.animate(
+                        isSelected ? [
+                            {
+                                transform: `translate(${dx}px, ${dy}px) scale(1,1)`
+                            },
+                            {
+                                transform: `translate(${dx * .55}px, -${CONFIG.jumpHeight}px) scale(.82,1.2)`,
+                                offset: .42
+                            },
+                            {
+                                transform: `translate(${dx * .15}px, 3px) scale(1.15,.82)`,
+                                offset: .83
+                            },
+                            {
+                                transform: "translate(0,0) scale(1,1)"
+                            }
+                        ] : [
+                            {
+                                transform: `translate(${dx}px,${dy}px)`
+                            },
+                            {
+                                transform: "translate(0,0)"
+                            }
+                        ],
+                        {
+                            duration: reducedMotion ? 1 : (
+                                isSelected ? CONFIG.spring : CONFIG.shift
+                            ),
+                            easing: "cubic-bezier(.2,.8,.25,1)",
+                            fill: "both"
+                        }
+                    );
+
+                    animations.push(animation);
+                });
+
+                await Promise.all(
+                    animations.map(a => a.finished.catch(() => {}))
+                );
+
+                animations.forEach(a => a.cancel());
+            }
+
+            async function sort() {
+                const locked = new Set();
+
+                while (locked.size < letters.length) {
+                    const available = order.filter(
+                        item => !locked.has(item.id)
+                    );
+
+                    const selected = available[
+                        Math.floor(Math.random() * available.length)
+                    ];
+
+                    const currentIndex = order.findIndex(
+                        item => item.id === selected.id
+                    );
+
+                    if (currentIndex === selected.target) {
+                        locked.add(selected.id);
+                        await wait(CONFIG.stepDelay);
+                        continue;
+                    }
+
+                    const previous = positions();
+
+                    const slots = order
+                        .map((item, index) => locked.has(item.id) ? -1 : index)
+                        .filter(index => index !== -1);
+
+                    const movable = slots.map(index => order[index]);
+
+                    const from = movable.findIndex(
+                        item => item.id === selected.id
+                    );
+
+                    const to = slots.indexOf(selected.target);
+
+                    movable.splice(from, 1);
+                    movable.splice(to, 0, selected);
+
+                    const next = [...order];
+
+                    slots.forEach((slot, index) => {
+                        next[slot] = movable[index];
+                    });
+
+                    order = next;
+                    update();
+
+                    await animate(previous, selected.id);
+
+                    locked.add(selected.id);
+                    await wait(CONFIG.stepDelay);
+                }
+            }
+
+            async function loop() {
+                // START SORTED: show "Tsu's Mc." in place right away
+                order = [...letters];
+                update();
+
+                // hold on the sorted word before the first shuffle
+                await wait(CONFIG.completeDelay);
+
+                while (true) {
+                    // ONE animated shuffle away from the sorted state
+                    const previous = positions();
+                    order = scramble();
+                    update();
+                    await animate(previous);
+                    await wait(CONFIG.scrambleDelay);
+
+                    // spring-sort back into place
+                    await sort();
+
+                    // hold 4s on the finished word, then repeat
+                    await wait(CONFIG.completeDelay);
+                }
+            }
+
+            loop();
+        });
+    })();
 </script>
 
 </body>
