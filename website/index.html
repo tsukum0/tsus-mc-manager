@@ -25,7 +25,7 @@
             --ocean-mid: #4aa8d8;
             --ocean-deep: #1d648c;
 
-            /* gradient stops for the word "Desktop" */
+            /* gradient stops for the word "Minecraft" */
             --grad-a: #ffffff;
             --grad-b: #dcf4ff;
             --grad-c: #8fd4f6;
@@ -771,6 +771,65 @@
             gap: 22px;
         }
 
+        /* lightbox / gallery image zoom */
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
+        .lightbox-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            background: rgba(5, 6, 8, 0.78);
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            cursor: zoom-out;
+        }
+
+        .lightbox-backdrop.is-visible {
+            opacity: 1;
+        }
+
+        .lightbox-frame {
+            position: fixed;
+            z-index: 9999;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #141417;
+            box-shadow:
+                0 42px 90px -20px rgba(0, 0, 0, 0.95),
+                0 0 70px -12px rgba(143, 212, 246, 0.32);
+            cursor: default;
+            transform-origin: center center;
+            will-change: transform;
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .lightbox-frame .launcher-img-wrap {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: auto;
+            background: #141417;
+        }
+
+        .lightbox-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox-frame .img-overlay {
+            opacity: 1;
+        }
+
+        .lightbox-frame .img-overlay-label {
+            opacity: 1;
+            transform: translateY(0);
+            font-size: 13px;
+        }
+
         @keyframes premiumShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -916,7 +975,6 @@
                 </div>
                 <figcaption class="launcher-caption">
                     <span>Home &amp; Quick Play</span>
-                    <small>launcher-1.png</small>
                 </figcaption>
             </figure>
 
@@ -930,7 +988,6 @@
                 </div>
                 <figcaption class="launcher-caption">
                     <span>Modpack Discovery</span>
-                    <small>launcher-2.png</small>
                 </figcaption>
             </figure>
 
@@ -944,7 +1001,6 @@
                 </div>
                 <figcaption class="launcher-caption">
                     <span>Profiles, Mods &amp; Repair</span>
-                    <small>launcher-3.png</small>
                 </figcaption>
             </figure>
         </div>
@@ -1027,6 +1083,114 @@
 
         panel.addEventListener('pointerleave', () => {
             panel.style.transform = '';
+        });
+    });
+
+    // click-to-zoom gallery previews (75% of screen, 0.2s animation)
+    const galleryCards = document.querySelectorAll('.launcher-card');
+    let activeLightbox = null;
+
+    function openLightbox(card) {
+        if (activeLightbox) return;
+
+        const wrap = card.querySelector('.launcher-img-wrap');
+        if (!wrap) return;
+
+        const startRect = wrap.getBoundingClientRect();
+        const ratio = startRect.width / startRect.height;
+
+        // target size: 75% of viewport, preserving aspect ratio
+        const maxW = window.innerWidth * 0.75;
+        const maxH = window.innerHeight * 0.75;
+        let targetW = maxW;
+        let targetH = targetW / ratio;
+        if (targetH > maxH) {
+            targetH = maxH;
+            targetW = targetH * ratio;
+        }
+
+        const targetLeft = (window.innerWidth - targetW) / 2;
+        const targetTop = (window.innerHeight - targetH) / 2;
+
+        // back to front: place at target, invert transform to start rect, then animate
+        const backdrop = document.createElement('div');
+        backdrop.className = 'lightbox-backdrop';
+
+        const frame = document.createElement('div');
+        frame.className = 'lightbox-frame';
+        frame.style.left = `${targetLeft}px`;
+        frame.style.top = `${targetTop}px`;
+        frame.style.width = `${targetW}px`;
+        frame.style.height = `${targetH}px`;
+
+        const clone = wrap.cloneNode(true);
+        const cloneImg = clone.querySelector('img');
+        if (cloneImg) {
+            cloneImg.removeAttribute('onerror');
+        }
+        frame.appendChild(clone);
+
+        const startCx = startRect.left + startRect.width / 2;
+        const startCy = startRect.top + startRect.height / 2;
+        const targetCx = targetLeft + targetW / 2;
+        const targetCy = targetTop + targetH / 2;
+
+        const dx = startCx - targetCx;
+        const dy = startCy - targetCy;
+        const scale = startRect.width / targetW;
+
+        frame.style.transition = 'none';
+        frame.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+
+        document.body.appendChild(backdrop);
+        document.body.appendChild(frame);
+        document.body.classList.add('lightbox-open');
+
+        // force reflow so the start transform is committed before animating
+        void frame.offsetWidth;
+
+        frame.style.transition = 'transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1)';
+        frame.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+        requestAnimationFrame(() => {
+            backdrop.classList.add('is-visible');
+        });
+
+        const close = () => {
+            if (!activeLightbox) return;
+            activeLightbox = null;
+
+            backdrop.classList.remove('is-visible');
+            frame.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+
+            setTimeout(() => {
+                backdrop.remove();
+                frame.remove();
+                document.body.classList.remove('lightbox-open');
+            }, 200);
+        };
+
+        backdrop.addEventListener('click', close);
+        frame.addEventListener('click', (e) => e.stopPropagation());
+
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                window.removeEventListener('keydown', onKeyDown);
+                close();
+            }
+        };
+        window.addEventListener('keydown', onKeyDown);
+
+        activeLightbox = { close };
+    }
+
+    galleryCards.forEach((card) => {
+        card.addEventListener('click', () => openLightbox(card));
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openLightbox(card);
+            }
         });
     });
 </script>
