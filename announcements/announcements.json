@@ -2,6 +2,23 @@
   "schema_version": 1,
   "announcements": [
     {
+      "id": "testing-phase",
+      "kind": "news",
+      "date": "2026-12-23",
+      "title": "Project ready to use",
+      "body": "Hello! So... the project is ready to use now!! Create your own modpack, or download some. Report any issues in the button below. :)",
+      "link": {
+      "label": "Report issue",
+      "url": "https://github.com/tsukum0/tsus-mc-manager/issues"
+      },
+      "translations": {
+        "pt-BR": {
+          "title": "Projeto pronto para usar",
+          "body": "Olá!! O projeto está pronto ara usar agora!! Crie seu próprio modpack, ou baixe algum outro. Reporte qualquer problema no botão abaixo :)"
+        }
+      }
+    },
+    {
       "id": "sound-and-motion",
       "kind": "update",
       "date": "2026-12-20",
@@ -19,7 +36,7 @@
       "kind": "news",
       "date": "2026-12-19",
       "title": "Welcome to the News panel",
-      "body": "Announcements and update notes from the Tsu's Mc Manager repository show up here. The app works the same without them, and the last ones it received stay available offline.",
+      "body": "Announcements and update notes from the Tsu's Mc Manager repository show up here. :D",
       "link": {
         "label": "Open the repository",
         "url": "https://github.com/tsukum0/tsus-mc-manager"
@@ -27,7 +44,7 @@
       "translations": {
         "pt-BR": {
           "title": "Boas-vindas ao painel de novidades",
-          "body": "Os avisos e notas de atualização do repositório do Tsu's Mc Manager aparecem aqui. O app funciona igual sem eles, e os últimos recebidos continuam disponíveis offline.",
+          "body": "Os avisos e notas de atualização do repositório do Tsu's Mc Manager aparecem aqui. :D",
           "link_label": "Abrir o repositório"
         }
       }
