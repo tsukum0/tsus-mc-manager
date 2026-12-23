@@ -14,7 +14,8 @@
       "translations": {
         "pt-BR": {
           "title": "Projeto pronto para usar",
-          "body": "Olá!! O projeto está pronto ara usar agora!! Crie seu próprio modpack, ou baixe algum outro. Reporte qualquer problema no botão abaixo :)"
+          "body": "Olá!! O projeto está pronto ara usar agora!! Crie seu próprio modpack, ou baixe algum outro. Reporte qualquer problema no botão abaixo :)",
+          "link_label": "Reportar problema"
         }
       }
     },
