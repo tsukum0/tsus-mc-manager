@@ -71,9 +71,21 @@
             overflow-x: hidden;
         }
 
+        /* fixed canvas sits behind the page without intercepting interactions */
+        #gravity-grid {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
         .site-content {
             width: 100%;
             position: relative;
+            z-index: 1;
         }
 
         /* all text is white by default, hover just brightens it */
@@ -102,8 +114,6 @@
         .launcher-card:hover .launcher-caption small,
         .launcher-caption span:hover,
         .launcher-caption small:hover,
-        .hero-preview-frame:hover .img-overlay-label,
-        .launcher-card:hover .img-overlay-label,
         footer > span:hover,
         footer a:hover,
         .pc-specs span:hover {
@@ -150,45 +160,6 @@
         .brand:hover svg {
             transform: translateY(-3px) rotate(-4deg) scale(1.06);
             filter: brightness(1.2) drop-shadow(0 0 14px rgba(169, 226, 252, 0.65));
-        }
-
-        /* --- letter-sort effect (brand text) --- */
-        .letter-sort {
-            display: grid;
-            grid-auto-flow: row;
-            grid-auto-columns: max-content;
-            justify-content: center;
-            align-items: center;
-            gap: 0.04em;
-            width: max-content;
-            max-width: 100%;
-            margin-inline: auto;
-            overflow: visible;
-        }
-
-        .letter-sort__char {
-            grid-row: 1;
-            display: block;
-            font: inherit;
-            font-weight: inherit;
-            line-height: 1;
-            white-space: pre;
-            user-select: none;
-            transform-origin: center bottom;
-            will-change: transform;
-        }
-
-        /* keep the brand word tight, matching its original letter-spacing */
-        .brand .letter-sort {
-            gap: 0;
-            margin-inline: 0;
-            letter-spacing: 0;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .letter-sort__char {
-                will-change: auto;
-            }
         }
 
         .nav-links {
@@ -275,7 +246,7 @@
         /* hero */
         .hero {
             width: 100%;
-            max-width: 1480px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 56px 36px 80px;
             display: grid;
@@ -499,6 +470,7 @@
 
         .hero-preview-frame {
             width: 100%;
+            cursor: pointer;
         }
 
         /* hero preview has no card background, overlay, or spotlight */
@@ -520,10 +492,6 @@
 
         .hero-preview-frame img {
             background: transparent;
-        }
-
-        .hero-preview-frame .img-overlay {
-            display: none;
         }
 
         /* spotlight follows the cursor via --mx/--my set in JS */
@@ -565,32 +533,6 @@
             aspect-ratio: 16 / 10;
         }
 
-        .img-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(10, 10, 11, 0.74) 0%, transparent 55%);
-            opacity: 0.45;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-            display: flex;
-            align-items: flex-end;
-            padding: 16px 18px;
-            z-index: 4;
-        }
-
-        .img-overlay-label {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            transform: translateY(8px);
-            opacity: 0;
-            transition:
-                transform 0.6s var(--ease-out),
-                opacity 0.45s ease,
-                text-shadow 0.55s var(--ease-out);
-        }
-
         /* css fallback for keyboard focus; js handles the pointer tilt */
         .hero-preview-frame:hover,
         .hero-preview-frame:focus-visible {
@@ -629,17 +571,6 @@
             filter: brightness(1.06) contrast(1.04) saturate(1.04);
         }
 
-        .launcher-card:hover .img-overlay,
-        .launcher-card:focus-visible .img-overlay {
-            opacity: 1;
-        }
-
-        .launcher-card:hover .img-overlay-label,
-        .launcher-card:focus-visible .img-overlay-label {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
         .hero-visual {
             width: 100%;
             display: flex;
@@ -647,168 +578,135 @@
             justify-content: center;
         }
 
-        /* screenshot gallery */
+        /* integrated screenshot showcase: image + copy share one tilt surface */
         .launcher-gallery-section {
             width: 100%;
-            max-width: 1480px;
+            max-width: 1600px;
             margin: 0 auto;
-            padding: 20px 36px 68px;
+            padding: 18px 36px 76px;
         }
 
         .section-head {
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 34px;
-            flex-wrap: wrap;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+            margin-bottom: 30px;
         }
 
         .section-head h2 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(1.8rem, 2.9vw, 2.45rem);
+            font-size: clamp(1.8rem, 2.5vw, 2.35rem);
             font-weight: 700;
-            letter-spacing: -0.028em;
-            margin-bottom: 8px;
+            letter-spacing: -0.035em;
+            line-height: 1.08;
         }
 
         .section-head p {
-            font-size: 14px;
-            opacity: 0.82;
-            max-width: 520px;
+            max-width: 660px;
+            font-size: 13px;
+            line-height: 1.55;
+            opacity: 0.72;
         }
 
         .launcher-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 30px;
         }
 
+        /* The figure is transparent; only the screenshot itself has a visual frame. */
         .launcher-card {
             display: flex;
             flex-direction: column;
+            gap: 0;
             cursor: pointer;
+            overflow: visible;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            transform-style: preserve-3d;
         }
 
         .launcher-img-wrap {
-            aspect-ratio: 16 / 9.6;
             width: 100%;
+            aspect-ratio: 16 / 9.2;
             background: #141417;
             overflow: hidden;
             position: relative;
+            border-radius: 13px;
+            box-shadow: 0 18px 42px -28px rgba(0, 0, 0, 0.95);
+            transform: translateZ(14px);
+        }
+
+        .launcher-img-wrap img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            background: #141417;
+            transform: translate3d(0, 0, 0) scale(1);
+            transition:
+                transform 0.9s var(--ease-out),
+                filter 0.65s ease;
+            will-change: transform;
         }
 
         .launcher-caption {
-            padding: 15px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            background: transparent;
-            transition: background 0.4s ease;
-        }
-
-        .launcher-card:hover .launcher-caption,
-        .launcher-card:focus-visible .launcher-caption {
-            background: rgba(255, 255, 255, 0.06);
-        }
-
-        .launcher-caption span {
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .launcher-caption small {
-            font-size: 11px;
-            opacity: 0.72;
-            font-family: 'JetBrains Mono', monospace;
-            transition:
-                opacity 0.35s ease,
-                transform 0.5s var(--ease-out),
-                text-shadow 0.55s var(--ease-out);
-        }
-
-        .launcher-card:hover .launcher-caption small,
-        .launcher-card:focus-visible .launcher-caption small {
-            opacity: 1;
-            transform: translateX(3px);
-        }
-
-        /* features */
-        .features-strip {
-            width: 100%;
-            max-width: 1480px;
-            margin: 0 auto;
-            padding: 20px 36px 80px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 22px;
-        }
-
-        .feature-item {
-            position: relative;
-            overflow: hidden;
-            padding: 26px;
-            border-radius: 16px;
-            background: var(--surface-1);
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            box-shadow: 0 14px 32px -20px rgba(0, 0, 0, 0.65);
-            transition:
-                transform 0.65s var(--ease-out),
-                background 0.4s ease,
-                box-shadow 0.65s var(--ease-out),
-                filter 0.4s ease;
+            align-items: flex-start;
+            gap: 7px;
+            padding: 17px 2px 0;
+            background: transparent;
+            transform: translateZ(26px);
         }
 
-        .feature-item::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: radial-gradient(250px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 66%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-        }
-
-        .feature-item:hover {
-            transform: translate3d(0, -6px, 0) scale(1.012);
-            background: var(--surface-hover);
-            filter: brightness(1.06);
-            box-shadow:
-                0 28px 56px -18px rgba(0, 0, 0, 0.88),
-                0 0 36px -10px rgba(143, 212, 246, 0.26);
-        }
-
-        .feature-item:hover::before {
-            opacity: 1;
-        }
-
-        .feature-item h3,
-        .feature-item p {
-            position: relative;
-            z-index: 1;
-        }
-
-        .feature-item h3 {
+        .launcher-caption h3 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 16.5px;
+            font-size: 17px;
+            line-height: 1.2;
             font-weight: 600;
-            letter-spacing: -0.015em;
+            letter-spacing: -0.02em;
         }
 
-        .feature-item p {
-            font-size: 13px;
+        .launcher-caption p {
+            max-width: 440px;
+            font-size: 12px;
             line-height: 1.6;
-            opacity: 0.84;
+            opacity: 0.68;
+            transition: opacity 0.45s ease, text-shadow 0.55s var(--ease-out);
         }
 
-        /* footer */
+        .launcher-card:hover .launcher-caption p,
+        .launcher-card:focus-visible .launcher-caption p {
+            opacity: 0.94;
+        }
+
+        .launcher-card:hover,
+        .launcher-card:focus-visible {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .launcher-card:hover .launcher-img-wrap,
+        .launcher-card:focus-visible .launcher-img-wrap {
+            box-shadow:
+                0 24px 52px -26px rgba(0, 0, 0, 0.98),
+                0 0 34px -18px rgba(143, 212, 246, 0.42);
+        }
+
+        .launcher-card:hover .launcher-img-wrap img,
+        .launcher-card:focus-visible .launcher-img-wrap img {
+            transform: translate3d(-3px, 2px, 0) scale(1.045);
+            filter: brightness(1.07) contrast(1.035) saturate(1.04);
+        }
+
+        /* footer — shares the hero and showcase content edges */
         footer {
             width: 100%;
-            max-width: 1480px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 12px 36px 46px;
             display: flex;
@@ -884,16 +782,6 @@
             display: block;
         }
 
-        .lightbox-frame .img-overlay {
-            opacity: 1;
-        }
-
-        .lightbox-frame .img-overlay-label {
-            opacity: 1;
-            transform: translateY(0);
-            font-size: 13px;
-        }
-
         @keyframes premiumShift {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -909,8 +797,7 @@
                 scroll-behavior: auto !important;
             }
             .hero-preview-frame:hover,
-            .launcher-card:hover,
-            .feature-item:hover {
+            .launcher-card:hover {
                 transform: none;
             }
         }
@@ -920,16 +807,13 @@
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
-            .features-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
             .launcher-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 720px) {
-            header, .hero, .launcher-gallery-section, .features-strip, footer {
+            header, .hero, .launcher-gallery-section, footer {
                 padding-left: 20px;
                 padding-right: 20px;
             }
@@ -944,14 +828,26 @@
             .nav-links {
                 display: none;
             }
-            .features-strip,
             .launcher-grid {
                 grid-template-columns: 1fr;
+                gap: 34px;
+            }
+            .launcher-gallery-section {
+                padding-top: 12px;
+                padding-bottom: 52px;
+            }
+            .launcher-img-wrap {
+                aspect-ratio: 16 / 9;
+            }
+            .launcher-caption {
+                padding-top: 13px;
             }
         }
     </style>
 </head>
 <body>
+
+<canvas id="gravity-grid" aria-hidden="true"></canvas>
 
 <div class="site-content">
     <!-- top bar -->
@@ -962,7 +858,7 @@
                 <path d="M4 8.5L14 14L24 8.5"/>
                 <path d="M14 14V25"/>
             </svg>
-            <span class="letter-sort" data-letter-sort data-word="Tsu's Mc.">Tsu's Mc.</span>
+            <span>Tsu's Mc.</span>
         </a>
 
         <nav class="nav-links">
@@ -1017,85 +913,46 @@
         </div>
     </section>
 
-    <!-- launcher screenshots -->
+    <!-- launcher screenshots + descriptions share the same 3D tilt panel -->
     <section class="launcher-gallery-section" id="preview">
-        <div class="section-head">
-            <div>
-                <h2>Inside the Launcher</h2>
-            </div>
+        <div class="section-head" id="features">
+            <h2>Inside the Launcher</h2>
         </div>
 
         <div class="launcher-grid">
-            <figure class="launcher-card tilt-panel" tabindex="0">
+            <figure class="launcher-card tilt-panel" tabindex="0" aria-label="Home and Quick Play — Lightweight and Fast">
                 <div class="launcher-img-wrap">
-                    <img src="images/launcher-1.png" alt="Home Screen"
-                         onerror="this.onerror=null;this.src='https://placehold.co/640x380/141417/ffffff?text=Home+Screen';">
-                    <div class="img-overlay">
-                        <span class="img-overlay-label">01 / Home</span>
-                    </div>
+                    <img src="images/launcher-1.png" alt="Tsu's Mc Manager home screen"
+                         onerror="this.onerror=null;this.src='https://placehold.co/960x540/141417/ffffff?text=Home+Screen';">
                 </div>
                 <figcaption class="launcher-caption">
-                    <span>Home &amp; Quick Play</span>
+                    <h3>Lightweight &amp; Fast</h3>
+                    <p>Built for PC without heavy browser wrappers. Opens quickly and keeps resource usage low while you play.</p>
                 </figcaption>
             </figure>
 
-            <figure class="launcher-card tilt-panel" tabindex="0">
+            <figure class="launcher-card tilt-panel" tabindex="0" aria-label="Modpack Discovery — One-Click Modpacks">
                 <div class="launcher-img-wrap">
-                    <img src="images/launcher-2.png" alt="Modpack Discovery"
-                         onerror="this.onerror=null;this.src='https://placehold.co/640x380/141417/ffffff?text=Modpack+Discovery';">
-                    <div class="img-overlay">
-                        <span class="img-overlay-label">02 / Modpacks</span>
-                    </div>
+                    <img src="images/launcher-2.png" alt="Tsu's Mc Manager modpack discovery"
+                         onerror="this.onerror=null;this.src='https://placehold.co/960x540/141417/ffffff?text=Modpack+Discovery';">
                 </div>
                 <figcaption class="launcher-caption">
-                    <span>Modpack Discovery</span>
+                    <h3>One-Click Modpacks</h3>
+                    <p>Install modpacks as ready-to-play profiles. Dependencies, loaders, and files are resolved automatically — or build your own.</p>
                 </figcaption>
             </figure>
 
-            <figure class="launcher-card tilt-panel" tabindex="0">
+            <figure class="launcher-card tilt-panel" tabindex="0" aria-label="Profiles, Mods and Repair">
                 <div class="launcher-img-wrap">
-                    <img src="images/launcher-3.png" alt="Profiles and Mods"
-                         onerror="this.onerror=null;this.src='https://placehold.co/640x380/141417/ffffff?text=Profiles+%26+Mods';">
-                    <div class="img-overlay">
-                        <span class="img-overlay-label">03 / Profiles</span>
-                    </div>
+                    <img src="images/launcher-3.png" alt="Tsu's Mc Manager profiles and mods"
+                         onerror="this.onerror=null;this.src='https://placehold.co/960x540/141417/ffffff?text=Profiles+%26+Mods';">
                 </div>
                 <figcaption class="launcher-caption">
-                    <span>Profiles, Mods &amp; Repair</span>
+                    <h3>Profiles, Mods &amp; Repair</h3>
+                    <p>Keep Minecraft versions isolated with their own mods, resource packs, shaders, and one-click downloads.</p>
                 </figcaption>
             </figure>
         </div>
-    </section>
-
-    <!-- features -->
-    <section class="features-strip" id="features">
-        <article class="feature-item">
-            <h3>One-Click Modpacks</h3>
-            <p>
-                Install modpacks as ready-to-play profiles. Dependencies, loaders, and files are resolved automatically, or build your own.
-            </p>
-        </article>
-
-        <article class="feature-item">
-            <h3>Lightweight &amp; Fast</h3>
-            <p>
-                Built for PC without heavy browser wrappers. Opens quickly and keeps resource usage near none/low while playing.
-            </p>
-        </article>
-
-        <article class="feature-item">
-            <h3>Profiles &amp; Repair</h3>
-            <p>
-                Keep Minecraft versions isolated with their own mods, resource packs, shaders, and one-click downloads.
-            </p>
-        </article>
-
-        <article class="feature-item">
-            <h3>Minimalist &amp; Modular</h3>
-            <p>
-                Built without unnecessary crap that annoys the user experience.
-            </p>
-        </article>
     </section>
 
     <!-- footer -->
@@ -1109,9 +966,121 @@
 </div>
 
 <script>
+    // Lightweight gravity mesh: one canvas, redrawn only while the pointer field moves.
+    (() => {
+        const canvas = document.getElementById('gravity-grid');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const spacing = 29;
+        const radius = 185;
+        const maxPull = 17;
+        const dotRadius = 1.05;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        let width = 0;
+        let height = 0;
+        let frameId = 0;
+        let pointerX = -10000;
+        let pointerY = -10000;
+        let targetX = -10000;
+        let targetY = -10000;
+        let fieldStrength = 0;
+        let targetStrength = 0;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            draw();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let y = spacing / 2; y < height + spacing; y += spacing) {
+                for (let x = spacing / 2; x < width + spacing; x += spacing) {
+                    const dx = x - pointerX;
+                    const dy = y - pointerY;
+                    const distance = Math.hypot(dx, dy);
+                    const influence = Math.exp(-(distance * distance) / (2 * radius * radius)) * fieldStrength;
+
+                    let drawX = x;
+                    let drawY = y;
+                    if (distance > 0.001 && influence > 0.002) {
+                        const pull = maxPull * influence * Math.min(distance / 58, 1);
+                        drawX -= (dx / distance) * pull;
+                        drawY -= (dy / distance) * pull;
+                    }
+
+                    const alpha = 0.27 + influence * 0.22;
+                    const size = dotRadius + influence * 0.24;
+                    ctx.fillStyle = `rgba(164, 172, 184, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(drawX, drawY, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function animate() {
+            pointerX += (targetX - pointerX) * 0.2;
+            pointerY += (targetY - pointerY) * 0.2;
+            fieldStrength += (targetStrength - fieldStrength) * 0.16;
+            draw();
+
+            const pointerSettled = Math.abs(targetX - pointerX) < 0.12 && Math.abs(targetY - pointerY) < 0.12;
+            const fieldSettled = Math.abs(targetStrength - fieldStrength) < 0.002;
+            if (pointerSettled && fieldSettled) {
+                pointerX = targetX;
+                pointerY = targetY;
+                fieldStrength = targetStrength;
+                draw();
+                frameId = 0;
+                return;
+            }
+
+            frameId = requestAnimationFrame(animate);
+        }
+
+        function wake() {
+            if (!frameId) frameId = requestAnimationFrame(animate);
+        }
+
+        if (!reduceMotion) {
+            window.addEventListener('pointermove', (event) => {
+                if (event.pointerType === 'touch') return;
+
+                if (targetStrength === 0 && fieldStrength === 0) {
+                    pointerX = event.clientX;
+                    pointerY = event.clientY;
+                }
+                targetX = event.clientX;
+                targetY = event.clientY;
+                targetStrength = 1;
+                wake();
+            }, { passive: true });
+
+            const releaseField = () => {
+                targetStrength = 0;
+                wake();
+            };
+            window.addEventListener('pointerleave', releaseField, { passive: true });
+            window.addEventListener('blur', releaseField);
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        resize();
+    })();
+
     // update --mx/--my so the radial glow follows the cursor
     const revealTargets = document.querySelectorAll(
-        '.hero-preview-frame, .launcher-card, .feature-item, .btn-download, .nav-cta, .btn-secondary'
+        '.hero-preview-frame, .launcher-card, .btn-download, .nav-cta, .btn-secondary'
     );
 
     revealTargets.forEach((el) => {
@@ -1299,239 +1268,6 @@
             }
         });
     });
-</script>
-
-<script>
-    // letter-sort effect for the brand ("Tsu's Mc.")
-    // Starts already sorted → holds 4s → one animated shuffle → sort → hold → …
-    (() => {
-        const WORD = "CREATIVE";
-
-        const CONFIG = {
-            spring: 560,
-            shift: 420,
-            stepDelay: 90,
-            completeDelay: 4000,
-            scrambleDelay: 400,
-            jumpHeight: 38
-        };
-
-        const reducedMotion = matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
-        document.querySelectorAll("[data-letter-sort]").forEach(root => {
-            const chars = [...(root.dataset.word || root.textContent || WORD)];
-
-            const letters = chars.map((char, index) => ({
-                id: index,
-                char,
-                target: index
-            }));
-
-            const nodes = new Map();
-            let order = [];
-
-            root.replaceChildren();
-
-            root.style.gridTemplateColumns =
-                `repeat(${letters.length}, max-content)`;
-
-            letters.forEach(item => {
-                const node = document.createElement("span");
-                node.className = "letter-sort__char";
-                node.textContent = item.char;
-
-                nodes.set(item.id, node);
-                root.appendChild(node);
-            });
-
-            const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-            function shuffle(items) {
-                const result = [...items];
-
-                for (let i = result.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [result[i], result[j]] = [result[j], result[i]];
-                }
-
-                return result;
-            }
-
-            function scramble() {
-                let result;
-
-                do {
-                    result = shuffle(letters);
-                } while (
-                    result.every((item, index) => item.target === index)
-                );
-
-                return result;
-            }
-
-            function update() {
-                order.forEach((item, index) => {
-                    nodes.get(item.id).style.gridColumn = index + 1;
-                });
-            }
-
-            function positions() {
-                const result = new Map();
-
-                order.forEach(item => {
-                    result.set(
-                        item.id,
-                        nodes.get(item.id).getBoundingClientRect()
-                    );
-                });
-
-                return result;
-            }
-
-            async function animate(previous, selected = null) {
-                void root.offsetWidth;
-
-                const animations = [];
-
-                order.forEach(item => {
-                    const node = nodes.get(item.id);
-                    const old = previous.get(item.id);
-                    const current = node.getBoundingClientRect();
-
-                    const dx = old.left - current.left;
-                    const dy = old.top - current.top;
-
-                    if (Math.abs(dx) < .5 && Math.abs(dy) < .5) return;
-
-                    const isSelected = item.id === selected;
-
-                    const animation = node.animate(
-                        isSelected ? [
-                            {
-                                transform: `translate(${dx}px, ${dy}px) scale(1,1)`
-                            },
-                            {
-                                transform: `translate(${dx * .55}px, -${CONFIG.jumpHeight}px) scale(.82,1.2)`,
-                                offset: .42
-                            },
-                            {
-                                transform: `translate(${dx * .15}px, 3px) scale(1.15,.82)`,
-                                offset: .83
-                            },
-                            {
-                                transform: "translate(0,0) scale(1,1)"
-                            }
-                        ] : [
-                            {
-                                transform: `translate(${dx}px,${dy}px)`
-                            },
-                            {
-                                transform: "translate(0,0)"
-                            }
-                        ],
-                        {
-                            duration: reducedMotion ? 1 : (
-                                isSelected ? CONFIG.spring : CONFIG.shift
-                            ),
-                            easing: "cubic-bezier(.2,.8,.25,1)",
-                            fill: "both"
-                        }
-                    );
-
-                    animations.push(animation);
-                });
-
-                await Promise.all(
-                    animations.map(a => a.finished.catch(() => {}))
-                );
-
-                animations.forEach(a => a.cancel());
-            }
-
-            async function sort() {
-                const locked = new Set();
-
-                while (locked.size < letters.length) {
-                    const available = order.filter(
-                        item => !locked.has(item.id)
-                    );
-
-                    const selected = available[
-                        Math.floor(Math.random() * available.length)
-                    ];
-
-                    const currentIndex = order.findIndex(
-                        item => item.id === selected.id
-                    );
-
-                    if (currentIndex === selected.target) {
-                        locked.add(selected.id);
-                        await wait(CONFIG.stepDelay);
-                        continue;
-                    }
-
-                    const previous = positions();
-
-                    const slots = order
-                        .map((item, index) => locked.has(item.id) ? -1 : index)
-                        .filter(index => index !== -1);
-
-                    const movable = slots.map(index => order[index]);
-
-                    const from = movable.findIndex(
-                        item => item.id === selected.id
-                    );
-
-                    const to = slots.indexOf(selected.target);
-
-                    movable.splice(from, 1);
-                    movable.splice(to, 0, selected);
-
-                    const next = [...order];
-
-                    slots.forEach((slot, index) => {
-                        next[slot] = movable[index];
-                    });
-
-                    order = next;
-                    update();
-
-                    await animate(previous, selected.id);
-
-                    locked.add(selected.id);
-                    await wait(CONFIG.stepDelay);
-                }
-            }
-
-            async function loop() {
-                // START SORTED: show "Tsu's Mc." in place right away
-                order = [...letters];
-                update();
-
-                // hold on the sorted word before the first shuffle
-                await wait(CONFIG.completeDelay);
-
-                while (true) {
-                    // ONE animated shuffle away from the sorted state
-                    const previous = positions();
-                    order = scramble();
-                    update();
-                    await animate(previous);
-                    await wait(CONFIG.scrambleDelay);
-
-                    // spring-sort back into place
-                    await sort();
-
-                    // hold 4s on the finished word, then repeat
-                    await wait(CONFIG.completeDelay);
-                }
-            }
-
-            loop();
-        });
-    })();
 </script>
 
 </body>
